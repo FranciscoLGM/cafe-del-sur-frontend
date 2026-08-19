@@ -50,7 +50,7 @@ watch(() => props.productoAEditar, (nuevoValor) => {
 // 4. Funciones de carga
 const obtenerCategorias = async () => {
   try {
-    const response = await axios.get('http://localhost:8080/api/categorias')
+    const response = await axios.get('https://cafedelsur-production.up.railway.app/api/categorias')
     categorias.value = response.data
   } catch (error) {
     console.error("Error al traer categorías:", error)
@@ -68,8 +68,8 @@ onMounted(async () => {
 const guardar = async () => {
   const esEdicion = nuevoProducto.value.idProducto != null
   const url = esEdicion
-    ? `http://localhost:8080/api/productos/${nuevoProducto.value.idProducto}`
-    : 'http://localhost:8080/api/productos'
+    ? `https://cafedelsur-production.up.railway.app/api/productos/${nuevoProducto.value.idProducto}`
+    : 'https://cafedelsur-production.up.railway.app/api/productos'
 
   try {
     if (esEdicion) {

@@ -6,7 +6,7 @@ const clientes = ref([])
 
 const obtenerClientes = async () => {
     try {
-        const response = await axios.get('http://localhost:8080/api/clientes')
+        const response = await axios.get('https://cafedelsur-production.up.railway.app/api/clientes')
         clientes.value = response.data
     } catch (error) {
         console.error("Hubo un error al conectar con la API de clientes:", error)
@@ -17,7 +17,7 @@ const eliminar = async (id) => {
     const confirmar = confirm("¿Estás seguro de eliminar este cliente?")
     if (confirmar) {
         try {
-            await axios.delete(`http://localhost:8080/api/clientes/${id}`)
+            await axios.delete(`https://cafedelsur-production.up.railway.app/api/clientes/${id}`)
             alert("Cliente eliminado correctamente")
             obtenerClientes()
         } catch (error) {

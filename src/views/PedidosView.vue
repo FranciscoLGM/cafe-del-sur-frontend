@@ -30,9 +30,9 @@ const formularioValido = computed(() => {
 const cargarDatos = async () => {
     try {
         const [resPedidos, resClientes, resProductos] = await Promise.all([
-            axios.get('http://localhost:8080/api/pedidos'),
-            axios.get('http://localhost:8080/api/clientes'),
-            axios.get('http://localhost:8080/api/productos')
+            axios.get('https://cafedelsur-production.up.railway.app/api/pedidos'),
+            axios.get('https://cafedelsur-production.up.railway.app/api/clientes'),
+            axios.get('https://cafedelsur-production.up.railway.app/api/productos')
         ])
         pedidos.value = resPedidos.data
         clientes.value = resClientes.data
@@ -45,8 +45,8 @@ const cargarDatos = async () => {
 const abrirModal = async () => {
     try {
         const [resClientes, resProductos] = await Promise.all([
-            axios.get('http://localhost:8080/api/clientes'),
-            axios.get('http://localhost:8080/api/productos')
+            axios.get('https://cafedelsur-production.up.railway.app/api/clientes'),
+            axios.get('https://cafedelsur-production.up.railway.app/api/productos')
         ])
         clientes.value = resClientes.data
         productos.value = resProductos.data
@@ -61,8 +61,8 @@ const abrirModal = async () => {
 const abrirEditarModal = async (pedido) => {
     try {
         const [resClientes, resProductos] = await Promise.all([
-            axios.get('http://localhost:8080/api/clientes'),
-            axios.get('http://localhost:8080/api/productos')
+            axios.get('https://cafedelsur-production.up.railway.app/api/clientes'),
+            axios.get('https://cafedelsur-production.up.railway.app/api/productos')
         ])
         clientes.value = resClientes.data
         productos.value = resProductos.data
@@ -123,7 +123,7 @@ const guardarPedido = async () => {
         nuevoPedido.value.total = totalPedido.value
 
         if (editando.value) {
-            await axios.put(`http://localhost:8080/api/pedidos/${nuevoPedido.value.idPedido}`, {
+            await axios.put(`https://cafedelsur-production.up.railway.app/api/pedidos/${nuevoPedido.value.idPedido}`, {
                 idPedido: nuevoPedido.value.idPedido,
                 fechaPedido: nuevoPedido.value.fechaPedido,
                 total: nuevoPedido.value.total,
@@ -134,7 +134,7 @@ const guardarPedido = async () => {
             const nuevosDetalles = nuevoPedido.value.detalles.filter(d => !d.idDetalle)
             if (nuevosDetalles.length > 0) {
                 const promesasDetalles = nuevosDetalles.map(detalle => {
-                    return axios.post('http://localhost:8080/api/detalle-pedidos', {
+                    return axios.post('https://cafedelsur-production.up.railway.app/api/detalle-pedidos', {
                         cantidad: detalle.cantidad,
                         precioUnitario: detalle.precioUnitario,
                         subtotal: detalle.subtotal,
@@ -147,7 +147,7 @@ const guardarPedido = async () => {
             alert("¡Pedido actualizado con éxito!")
         } else {
             nuevoPedido.value.fechaPedido = new Date().toISOString()
-            const respuestaPedido = await axios.post('http://localhost:8080/api/pedidos', {
+            const respuestaPedido = await axios.post('https://cafedelsur-production.up.railway.app/api/pedidos', {
                 fechaPedido: nuevoPedido.value.fechaPedido,
                 total: nuevoPedido.value.total,
                 estado: nuevoPedido.value.estado,
@@ -156,7 +156,7 @@ const guardarPedido = async () => {
 
             const pedidoGuardado = respuestaPedido.data
             const promesasDetalles = nuevoPedido.value.detalles.map(detalle => {
-                return axios.post('http://localhost:8080/api/detalle-pedidos', {
+                return axios.post('https://cafedelsur-production.up.railway.app/api/detalle-pedidos', {
                     cantidad: detalle.cantidad,
                     precioUnitario: detalle.precioUnitario,
                     subtotal: detalle.subtotal,
@@ -186,7 +186,7 @@ const cerrarModal = () => {
 const eliminarPedidoCompleto = async (id) => {
     if (confirm("¿Estás seguro de eliminar este registro de pedido?")) {
         try {
-            await axios.delete(`http://localhost:8080/api/pedidos/${id}`)
+            await axios.delete(`https://cafedelsur-production.up.railway.app/api/pedidos/${id}`)
             alert("Pedido removido.")
             cargarDatos()
         } catch (error) {

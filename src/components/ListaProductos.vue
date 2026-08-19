@@ -8,7 +8,7 @@ const productos = ref([])
 // Función para traer datos de Spring Boot
 const obtenerProductos = async () => {
   try {
-    const response = await axios.get('http://localhost:8080/api/productos')
+    const response = await axios.get('https://cafedelsur-production.up.railway.app/api/productos')
     productos.value = response.data
   } catch (error) {
     console.error("Hubo un error al conectar con la API:", error)
@@ -21,7 +21,7 @@ const eliminar = async (id) => {
   if (confirmar) {
     try {
       // Enviamos la petición DELETE a la URL con el ID específico
-      await axios.delete(`http://localhost:8080/api/productos/${id}`)
+      await axios.delete(`https://cafedelsur-production.up.railway.app/api/productos/${id}`)
 
       alert("Producto eliminado correctamente")
 

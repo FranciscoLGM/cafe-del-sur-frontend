@@ -43,8 +43,8 @@ onMounted(async () => {
 const guardar = async () => {
     const esEdicion = nuevoCliente.value.idCliente != null
     const url = esEdicion
-        ? `http://localhost:8080/api/clientes/${nuevoCliente.value.idCliente}`
-        : 'http://localhost:8080/api/clientes'
+        ? `https://cafedelsur-production.up.railway.app/api/clientes/${nuevoCliente.value.idCliente}`
+        : 'https://cafedelsur-production.up.railway.app/api/clientes'
 
     try {
         if (esEdicion) {
